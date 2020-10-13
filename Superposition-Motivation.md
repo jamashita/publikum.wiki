@@ -66,7 +66,6 @@ type Try<T> = Success<T> | Failure;
 
 We can immediately find that is `Success<T>, Failure` only if we check `tried.success`.
 
-`Discriminated unions`のおかげで`tried.success`の値さえ判別できればそれが`Success, Failure`のどちらかがわかります。
 
 ```typescript
 const tried: Try<UserID> = createUser(user);
@@ -78,3 +77,33 @@ else {
   // This tried is Failure
 }
 ```
+
+## Helpers
+
+### `Schrodinger`
+
+This is an interface, this retains either result, succeeded one or failed one, and also describes the status
+for `Superposition`.
+
+4 classes implement `Schrodinger` and each of them means
+
+* `Alive<A, D>`
+  * This means fulfilled, and retains the succeeded instance as expected
+* `Dead<A, D>`
+  * This means **recoverable** rejected, and retains no errors. Errors must be one or more of the instances of the
+    generic D
+* `Contradiction<A, D>`
+  * This means rejected, and retains `unknown` value
+    * This is equivalent to `rejected Promise` but this is not **recoverable**
+* `Still<A, D>`
+  * This means pending, the result is not ready
+
+`Alive, Dead, Contradiction` are called SETTLED, that means, when it would be once, would never change to others.
+
+#### Chrono
+
+This is an interface that is alternative for `resolve, reject` in `new Promise()`. This
+can `accept(), decline(), and throw()`.
+
+When accepted one, the result would be `Alive`, declined once, the result would be `Dead`, thrown once, the result would
+be `Contradiction`.`
