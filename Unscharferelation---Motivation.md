@@ -123,3 +123,31 @@ else {
   // This optional is None
 }
 ```
+
+## Helpers
+
+### Heisenberg<P>
+
+This is an interface, this retains the result and also describes the status for `Unshcarferelation`.
+
+4 classes implement `Heisenberg` and each of them means
+
+* `Present<P>`
+  * This means fulfilled, and retains the very instance as expected
+* `Absent<P>`
+  * This means **recoverable** rejected, and retains no values
+* `Lost<P>`
+  * This means rejected, and retains `unknown` value
+    * This is equivalent to `rejected Promise` but this is not **recoverable**
+* `Uncertain<P>`
+  * This means pending, the result is not ready
+
+`Present, Absent, Lost` are called SETTLED, that means, when it would be once, would never change to others.
+
+### Epoque<M>
+
+This is an interface that is alternative for `resolve, reject` in `new Promise()`. This
+can `accept(), decline(), and throw()`.
+
+When accepted one, the result would be `Present`, declined once, the result would be `Absent`, thrown once, the result
+would be `Lost`.`
