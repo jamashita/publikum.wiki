@@ -80,7 +80,7 @@ else {
 
 ## Helpers
 
-### `Schrodinger`
+### Schrodinger
 
 This is an interface, this retains either result, succeeded one or failed one, and also describes the status
 for `Superposition`.
@@ -100,7 +100,7 @@ for `Superposition`.
 
 `Alive, Dead, Contradiction` are called SETTLED, that means, when it would be once, would never change to others.
 
-#### Chrono
+### Chrono
 
 This is an interface that is alternative for `resolve, reject` in `new Promise()`. This
 can `accept(), decline(), and throw()`.
